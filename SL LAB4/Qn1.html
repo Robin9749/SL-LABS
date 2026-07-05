@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Odd and Even Numbers</title>
+</head>
+
+<body>
+
+    <h2>Numbers from 50 to 60</h2>
+
+    <button onclick="displayNumbers()">
+        Display Numbers
+    </button>
+
+    <div id="output"></div>
+
+    <script>
+
+        function displayNumbers()
+        {
+            let result = "";
+
+            for(let i = 50; i <= 60; i++)
+            {
+                if(i % 2 != 0)
+                {
+                    result += "<b>" + i + "</b><br>";
+                }
+                else
+                {
+                    result += i + "<br>";
+                }
+            }
+
+            document.getElementById("output").innerHTML = result;
+        }
+
+    </script>
+
+</body>
+
+</html>
+

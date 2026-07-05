@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Change Text Color</title>
+</head>
+
+<body>
+
+    <h2 id="text">Hello, Welcome to JavaScript!</h2>
+
+    <label>Select Color:</label>
+    <input type="color" id="color">
+
+    <button onclick="changeColor()">
+        Change Color
+    </button>
+
+    <script>
+
+        function changeColor()
+        {
+            let selectedColor =
+            document.getElementById("color").value;
+
+            document.getElementById("text").style.color =
+            selectedColor;
+        }
+
+    </script>
+
+</body>
+
+</html>
+

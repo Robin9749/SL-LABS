@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Find Min and Max</title>
+
+<script>
+
+function findMinMax()
+{
+let a = [2, 19, 37, 48, 45, 94, 12, 23, 78];
+
+let min = a[0];
+let max = a[0];
+
+for(let i=1; i<a.length; i++)
+{
+if(a[i] < min)
+{
+min = a[i];
+}
+
+if(a[i] > max)
+{
+max = a[i];
+}
+}
+
+document.getElementById("result")
+.innerHTML =
+"Array: " + a + "<br><br>" +
+"Smallest Number = " + min + "<br>" +
+"Largest Number = " + max;
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h2>Find Smallest and Largest Number in Array</h2>
+
+<button onclick="findMinMax()">
+Find Result
+</button>
+
+<p id="result"></p>
+
+</body>
+
+</html>
+

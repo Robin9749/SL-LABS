@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Find Duplicate Values</title>
+</head>
+
+<body>
+
+    <h2>Find Duplicate Values in an Array</h2>
+
+    <button onclick="findDuplicate()">
+        Find Duplicates
+    </button>
+
+    <p id="result"></p>
+
+    <script>
+
+        function findDuplicate()
+        {
+            let a = [2, 5, 7, 2, 8, 5, 9, 1, 7];
+            let duplicate = [];
+
+            for(let i = 0; i < a.length; i++)
+            {
+                for(let j = i + 1; j < a.length; j++)
+                {
+                    if(a[i] === a[j] && duplicate.indexOf(a[i]) === -1)
+                    {
+                        duplicate.push(a[i]);
+                    }
+                }
+            }
+
+            document.getElementById("result").innerHTML =
+            "Array: " + a + "<br><br>" +
+            "Duplicate Values: " + duplicate;
+        }
+
+    </script>
+
+</body>
+
+</html>
+
