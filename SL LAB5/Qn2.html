@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Current Date and Time</title>
+</head>
+
+<body>
+
+    <h2>Current Date and Time</h2>
+
+    <button onclick="showDateTime()">Show Date & Time</button>
+
+    <p id="output"></p>
+
+    <script>
+
+        function showDateTime()
+        {
+            let today = new Date();
+
+            let days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            let months = ["January", "February", "March", "April", "May", "June",
+                          "July", "August", "September", "October", "November", "December"];
+
+            let day = days[today.getDay()];
+            let date = today.getDate();
+            let month = months[today.getMonth()];
+            let year = today.getFullYear();
+
+            let hour = today.getHours();
+            let minute = today.getMinutes();
+            let second = today.getSeconds();
+
+            let ampm = "AM";
+
+            if(hour >= 12)
+            {
+                ampm = "PM";
+            }
+
+            if(hour > 12)
+            {
+                hour = hour - 12;
+            }
+
+            if(hour == 0)
+            {
+                hour = 12;
+            }
+
+            if(minute < 10)
+            {
+                minute = "0" + minute;
+            }
+
+            if(second < 10)
+            {
+                second = "0" + second;
+            }
+
+            document.getElementById("output").innerHTML =
+            "Today is <b>" + day + ", " + month + " " + date + ", " + year +
+            "</b>, and the time is <b>" + hour + ":" + minute + ":" + second + " " + ampm + "</b>.";
+        }
+
+    </script>
+
+</body>
+
+</html>

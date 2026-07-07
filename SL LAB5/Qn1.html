@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Cookie Example</title>
+</head>
+
+<body>
+
+    <h2>JavaScript Cookie Demo</h2>
+
+    <div id="inputArea">
+        <label>Enter Your Name:</label>
+        <input type="text" id="name">
+        <button onclick="saveCookie()">Save</button>
+    </div>
+
+    <h3 id="message"></h3>
+
+    <script>
+
+        function setCookie(cname, cvalue, days)
+        {
+            let d = new Date();
+            d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+
+            let expires = "expires=" + d.toUTCString();
+
+            document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+        }
+
+        function getCookie(cname)
+        {
+            let name = cname + "=";
+            let cookieArray = document.cookie.split(";");
+
+            for(let i = 0; i < cookieArray.length; i++)
+            {
+                let c = cookieArray[i].trim();
+
+                if(c.indexOf(name) == 0)
+                {
+                    return c.substring(name.length);
+                }
+            }
+
+            return "";
+        }
+
+        function saveCookie()
+        {
+            let username = document.getElementById("name").value;
+
+            if(username == "")
+            {
+                document.getElementById("message").innerHTML =
+                "Please enter your name.";
+                return;
+            }
+
+            setCookie("username", username, 7);
+
+            document.getElementById("message").innerHTML =
+            "Welcome, " + username + "!";
+
+            document.getElementById("inputArea").style.display = "none";
+        }
+
+        window.onload = function()
+        {
+            let username = getCookie("username");
+
+            if(username != "")
+            {
+                document.getElementById("message").innerHTML =
+                "Welcome back, " + username + "!";
+
+                document.getElementById("inputArea").style.display = "none";
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
